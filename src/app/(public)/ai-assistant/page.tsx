@@ -113,7 +113,6 @@ function DeskLantern({
   );
 }
 
-/** Custom storybook SVG: open khata ledger, mango, brass pen & warm desk lantern */
 function HaatLedgerIllustration() {
   return (
     <svg
@@ -284,7 +283,6 @@ function AiAssistantContent() {
     [sending, user, bn],
   );
 
-  // Defer auto-send from ?q= so React 19 ESLint stays clean
   useEffect(() => {
     if (autoSentRef.current) return;
     if (authLoading || !user || !initialQuery) return;
@@ -308,7 +306,6 @@ function AiAssistantContent() {
         setCopiedId((prev) => (prev === id ? null : prev));
       }, 1800);
     } catch {
-      // Clipboard blocked silently
     }
   };
 
@@ -493,7 +490,6 @@ function AiAssistantContent() {
             </div>
           </div>
         ) : (
-          /* Clean single-column conversation thread */
           <div className="mx-auto w-full max-w-3xl flex-1">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-[#E3B877]/75 pb-4">
               <div>

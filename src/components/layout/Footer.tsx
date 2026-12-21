@@ -65,7 +65,6 @@ export default function Footer() {
 
   return (
     <div className="relative w-full">
-      {/* Gentle curved wave divider on inner pages (homepage already has village horizon) */}
       {showWaveDivider && (
         <div className="pointer-events-none w-full overflow-hidden bg-transparent leading-none">
           <svg
@@ -98,7 +97,6 @@ export default function Footer() {
       >
         <div className={`${PAGE_CONTAINER} pt-10 pb-6`}>
           <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3 lg:grid-cols-[1.5fr_0.85fr_0.9fr_1.15fr] lg:gap-10">
-            {/* Brand */}
             <div className="col-span-2 flex flex-col gap-4 border-b border-dashed border-[#1B5E63]/18 pb-6 sm:col-span-3 sm:flex-row sm:items-end sm:justify-between lg:col-span-1 lg:block lg:max-w-xs lg:border-b-0 lg:pb-0">
               <div className="max-w-sm lg:max-w-xs">
                 <Link

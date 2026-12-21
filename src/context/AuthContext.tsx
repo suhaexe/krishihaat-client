@@ -84,7 +84,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       await authClient.signOut();
     } catch {
-      // Clear local state even if network sign-out fails
     }
     setStoredToken(null);
     setToken(null);

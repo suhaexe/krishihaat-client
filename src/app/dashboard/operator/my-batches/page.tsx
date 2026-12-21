@@ -142,7 +142,7 @@ export default function MyBatchesPage() {
         </p>
       ) : (
         <>
-          {/* Mobile cards (zero horizontal scroll) */}
+          {/* Mobile cards */}
           <div className="mt-6 space-y-3 md:hidden">
             {batches.map((b) => (
               <div

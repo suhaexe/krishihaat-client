@@ -13,7 +13,6 @@ import { useLanguage } from "@/context/LanguageContext";
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10";
 
-/** Stops sit at these positions (percent) along the river */
 const STOPS = [12.5, 37.5, 62.5, 87.5];
 const FROM = 6;
 const TO = 94;
@@ -34,7 +33,6 @@ const V_PATH = samples()
   .map((p, i) => `${i === 0 ? "M" : "L"}${railX(p).toFixed(1)} ${p * 4}`)
   .join(" ");
 
-/* ---------- Illustrations ---------- */
 const OUT = "#8A521D";
 
 function TrayArt() {
@@ -318,7 +316,6 @@ function BoatArt() {
   );
 }
 
-/* ---------- Content ---------- */
 const STEPS = [
   {
     Art: TrayArt,
@@ -366,7 +363,6 @@ const STEPS = [
   },
 ];
 
-/* ---------- Helpers ---------- */
 function useStopActive(progress: MotionValue<number>, pct: number) {
   const t = (pct - FROM) / (TO - FROM);
   return useTransform(progress, [Math.max(0, t - 0.1), t], [0, 1]);
@@ -428,7 +424,6 @@ function StepCard({ title, desc }: { title: string; desc: string }) {
   );
 }
 
-/* ---------- Section ---------- */
 export default function HowItWorksSection() {
   const { lang } = useLanguage();
   const bn = lang === "bn";

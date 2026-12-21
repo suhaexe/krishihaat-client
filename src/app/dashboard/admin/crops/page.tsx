@@ -176,7 +176,7 @@ export default function AdminCropsPage() {
         </div>
       </form>
 
-      {/* Mobile cards (zero horizontal scroll) */}
+      {/* Mobile cards */}
       <div className="mt-6 space-y-3 md:hidden">
         {crops.map((c) => (
           <div

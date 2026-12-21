@@ -67,7 +67,7 @@ export default function AdminUsersPage() {
         </div>
       </div>
 
-      {/* Mobile cards (zero horizontal scroll) */}
+      {/* Mobile cards */}
       <div className="mt-6 space-y-3 md:hidden">
         {users.map((u) => (
           <div

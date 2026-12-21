@@ -14,12 +14,10 @@
   --kh-border: #dce1e1;
   --kh-border-warm: #e6e2dc;
 
-  /* Primary: Warm Orange */
   --kh-orange: #e07a2f;
   --kh-orange-dark: #c46018;
   --kh-orange-soft: #fdf2e9;
 
-  /* Contrast Accent: River Teal */
   --kh-teal: #1b5e63;
   --kh-teal-dark: #124246;
   --kh-teal-soft: #eaf2f2;
@@ -170,20 +168,16 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Keep focus states crisp and accessible across the app */
 :focus-visible {
   outline: 2px solid var(--kh-teal);
   outline-offset: 2px;
 }
 
-/* Clean custom selection */
 ::selection {
   background-color: rgba(224, 122, 47, 0.22);
   color: var(--kh-ink);
 }
 
-/* Old variable names, mapped to the teal and orange theme so older pages keep working.
-   Remove a line once nothing uses it any more. */
 :root {
   --clay: var(--kh-bg);
   --clay-soft: var(--kh-surface);

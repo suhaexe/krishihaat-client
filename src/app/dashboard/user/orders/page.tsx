@@ -105,7 +105,7 @@ export default function UserOrdersPage() {
         </div>
       ) : (
         <>
-          {/* Mobile stacked cards — zero horizontal scroll */}
+          {/* Mobile stacked cards */}
           <div className="mt-6 flex flex-col gap-3 md:hidden">
             {orders.map((order) => (
               <div

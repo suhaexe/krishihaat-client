@@ -3,7 +3,19 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import {
+  Apple,
+  ArrowUpRight,
+  Carrot,
+  Cherry,
+  Citrus,
+  Droplets,
+  Fish,
+  Flame,
+  Leaf,
+  Sprout,
+  Wheat,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 const PAGE_CONTAINER = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10";
@@ -21,8 +33,23 @@ type Season = {
   crops: Crop[];
 };
 
-/* Seasons follow Bangladesh's revised calendar (about two Bangla months each).
-   Crop timings are general guidance and should be checked before publishing. */
+const CROP_ICONS: Record<string, typeof Leaf> = {
+  "Himsagar mango": Citrus,
+  Lychee: Cherry,
+  "Sundarbans honey": Droplets,
+  "Fazli mango": Citrus,
+  Pineapple: Leaf,
+  Jackfruit: Sprout,
+  "Padma hilsa": Fish,
+  Guava: Apple,
+  "Chinigura rice": Wheat,
+  "Winter vegetables": Carrot,
+  "Date-palm jaggery": Droplets,
+  "Sun-dried chili": Flame,
+  Watermelon: Citrus,
+  "Green mango": Leaf,
+};
+
 const SEASONS: Season[] = [
   {
     bn: "গ্রীষ্ম",
@@ -174,7 +201,6 @@ const SEASONS: Season[] = [
   },
 ];
 
-/** Which of the six seasons a date falls in (month and day boundaries) */
 function seasonIndex(d: Date): number {
   const k = (d.getMonth() + 1) * 100 + d.getDate();
   if (k >= 1215 || k <= 212) return 4;
@@ -187,8 +213,6 @@ function seasonIndex(d: Date): number {
 
 const subscribeNever = () => () => {};
 
-// Math.sin and Math.cos differ in the last digits between Node and the browser,
-// so round them or the server and client HTML disagree.
 const sn = (a: number) => Math.round(Math.sin(a) * 1e4) / 1e4;
 const cs = (a: number) => Math.round(Math.cos(a) * 1e4) / 1e4;
 
@@ -198,7 +222,6 @@ const PETAL = "M0 0 C-44 -52 -32 -128 0 -146 C32 -128 44 -52 0 0 Z";
 export function SeasonalShowcaseSection() {
   const { lang } = useLanguage();
   const bn = lang === "bn";
-  // Today's season; null on the server so the page hydrates without a mismatch
   const current = useSyncExternalStore(
     subscribeNever,
     () => seasonIndex(new Date()),
@@ -234,7 +257,6 @@ export function SeasonalShowcaseSection() {
         </header>
 
         <div className="mt-12 grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,400px)_1fr] lg:gap-16">
-          {/* Six-petal season wheel */}
           <svg
             viewBox="0 0 360 360"
             className="mx-auto h-auto w-full max-w-[360px]"
@@ -356,7 +378,6 @@ export function SeasonalShowcaseSection() {
             </text>
           </svg>
 
-          {/* What is growing in the chosen season */}
           <div
             className="min-w-0 rounded-[26px] border-2 border-dashed border-[#E3B877]/70 bg-[#FFFDF8] p-6 shadow-[0_18px_36px_-26px_rgba(150,90,30,0.55)] md:p-8"
             aria-live="polite"
@@ -398,16 +419,24 @@ export function SeasonalShowcaseSection() {
                 </p>
 
                 <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-                  {season.crops.map((c) => (
+                  {season.crops.map((c) => {
+                    const Icon = CROP_ICONS[c.en] ?? Leaf;
+                    return (
                     <li key={c.en}>
                       <Link
                         href={`/batches?district=${encodeURIComponent(c.district)}`}
                         className="group flex h-full items-center gap-3 rounded-2xl border border-[#EADFC9] bg-[#FFFBF2] p-4 transition hover:border-[var(--kh-orange)] hover:bg-white"
                       >
                         <span
-                          className="h-9 w-9 shrink-0 rounded-full border-[3px] border-[#C99552]"
+                          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-[3px] border-[#C99552]"
                           style={{ background: season.tint }}
-                        />
+                        >
+                          <Icon
+                            className="h-4 w-4 text-[#124246]"
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                        </span>
                         <span className="min-w-0 flex-1">
                           <span className="block font-semibold leading-snug text-[var(--kh-ink)]">
                             {bn ? c.bn : c.en}
@@ -419,7 +448,8 @@ export function SeasonalShowcaseSection() {
                         <ArrowUpRight className="h-4 w-4 shrink-0 text-[var(--kh-subtle)] transition group-hover:text-[var(--kh-orange-dark)]" />
                       </Link>
                     </li>
-                  ))}
+                    );
+                  })}
                 </ul>
               </motion.div>
             </AnimatePresence>

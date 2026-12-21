@@ -61,7 +61,7 @@ export default function AdminTransactionsPage() {
         </div>
       </div>
 
-      {/* Mobile cards (zero horizontal scroll) */}
+      {/* Mobile cards */}
       <div className="mt-6 space-y-3 md:hidden">
         {payments.map((p) => (
           <div

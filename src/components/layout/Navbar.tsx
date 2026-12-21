@@ -33,7 +33,6 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-[#E6E2DC] bg-[#FCFCFA]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-4 px-5 sm:px-8">
-        {/* Brand */}
         <Link
           href="/"
           className="flex shrink-0 items-center gap-2.5 text-[#1A1A1A]"
@@ -92,6 +91,7 @@ export default function Navbar() {
                   <img
                     src={user.image}
                     alt={user.name}
+                    referrerPolicy="no-referrer"
                     className="h-5 w-5 rounded-full object-cover"
                   />
                 ) : (

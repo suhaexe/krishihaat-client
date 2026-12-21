@@ -24,7 +24,6 @@ function SuccessContent() {
   }, [tranId]);
 
   const isRefundPending = status === 'refund_pending' || order?.paymentStatus === 'refund_pending';
-  // Only the saved order can say the payment went through
   const isPending = !isRefundPending && order?.paymentStatus !== 'paid';
   const isWarning = isRefundPending || isPending;
 

@@ -9,7 +9,6 @@ import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Batch } from "@/types";
 
-// Keep identical across Navbar.tsx, HeroSection.tsx, and OpenBatchesSection.tsx
 const PAGE_CONTAINER = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10";
 
 function quadBezierY(t: number, y0: number, cy: number, y1: number): number {
@@ -516,7 +515,6 @@ function HaatStallIllustration({
           strokeDasharray="4 4"
         />
 
-        {/* Sloped striped cloth awning */}
         <g>
           <path
             d="M 88 76 L 422 76 L 456 138 L 54 138 Z"
@@ -545,7 +543,7 @@ function HaatStallIllustration({
               </g>
             );
           })}
-          {/* Clean bamboo ridge pole */}
+
           <rect
             x="78"
             y="68"
@@ -558,7 +556,6 @@ function HaatStallIllustration({
           <circle cx="432" cy="73" r="6" fill="#C46018" />
         </g>
 
-        {/* Warm glowing fairy bulbs under awning */}
         <g>
           <path
             d="M 96 150 Q 255 162 414 150"
@@ -681,7 +678,6 @@ export default function HeroSection() {
         ? "/dashboard/operator"
         : "/dashboard/user";
 
-  // Both arches pin flush to the navbar edge (y = 0) at x = 0, 720, and 1440
   const leftFlags = [0.14, 0.28, 0.42, 0.56, 0.7, 0.84].map((t) => ({
     x: t * 720,
     y: quadBezierY(t, 0, 66, 0),
@@ -700,8 +696,6 @@ export default function HeroSection() {
           "linear-gradient(180deg, #FCFCFA 0%, #FFF9EC 48%, #FFFDF8 82%, #FCFCFA 100%)",
       }}
     >
-      {/* Alignment and height rules live here, not in Tailwind classes, so they apply
-          even when the dev server has not rebuilt its stylesheet for new class names. */}
       <style>{`
         @media (min-width: 640px) {
           .kh-copy { text-align: center; }
@@ -716,12 +710,18 @@ export default function HeroSection() {
         }
       `}</style>
 
-      {/* Overhead bunting pinned directly onto the bottom edge of the navbar.
-          Stretched on wider screens; cropped from the centre on phones so the flags keep their shape. */}
-      <Bunting flags={allFlags} ratio="none" className="hidden h-[64px] sm:block" />
-      <Bunting flags={allFlags} ratio="xMidYMin slice" className="h-[54px] sm:hidden" />
+      <Bunting
+        flags={allFlags}
+        ratio="none"
+        className="hidden h-[64px] sm:block"
+      />
+      <Bunting
+        flags={allFlags}
+        ratio="xMidYMin slice"
+        className="h-[54px] sm:hidden"
+      />
 
-      {/* Swaying courtyard lanterns (untouched) */}
+      {/* Swaying courtyard lanterns */}
       <SwayingLantern
         x="2.5%"
         top="0px"
@@ -765,7 +765,10 @@ export default function HeroSection() {
 
             <h1
               className="mt-5 font-bold leading-[1.06] tracking-[-0.03em] text-[var(--kh-ink)]"
-              style={{ fontSize: "clamp(2.15rem, 7vw, 3.75rem)", maxWidth: "15ch" }}
+              style={{
+                fontSize: "clamp(2.15rem, 7vw, 3.75rem)",
+                maxWidth: "15ch",
+              }}
             >
               {bn
                 ? "এই মৌসুমের তাজা ফসল, সরাসরি গ্রামের হাট থেকে।"
@@ -805,7 +808,6 @@ export default function HeroSection() {
               </Link>
             </div>
 
-            {/* Non-duplicate live harvest date line */}
             {!loading && stats.nextHarvestIso && (
               <div className="mt-7 inline-flex items-center gap-2 text-xs text-[var(--kh-muted)] tabular-nums">
                 <span className="h-2 w-2 rounded-full bg-[var(--kh-teal)]" />

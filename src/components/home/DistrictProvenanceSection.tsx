@@ -8,7 +8,6 @@ import { apiFetch } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Batch } from "@/types";
 
-// Keep identical across Navbar, Hero, OpenBatches, and all homepage sections
 const PAGE_CONTAINER = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10";
 
 function formatNum(value: number, bn: boolean): string {
@@ -498,7 +497,7 @@ export default function DistrictProvenanceSection() {
             );
           })}
 
-          {/* 6th slot on phone & tablet only — keeps desktop 5-column row untouched */}
+          {/* 6th slot on phone & tablet only — keeps desktop 5-column row */}
           <Link
             href="/batches"
             className="group flex flex-col items-center text-center focus-visible:outline-none lg:hidden"

@@ -9,7 +9,6 @@ import { apiFetch } from "@/lib/api";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Batch } from "@/types";
 
-// Keep identical across Navbar, Hero, OpenBatches, and all homepage sections
 const PAGE_CONTAINER = "mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10";
 
 function formatNum(value: number, bn: boolean): string {
@@ -17,7 +16,6 @@ function formatNum(value: number, bn: boolean): string {
 }
 
 function twineTopPercent(t: number): string {
-  // Matches M 0 10 Q 720 68 1440 10 inside viewBox="0 0 1440 72"
   const y = 10 + 116 * t * (1 - t);
   return `${(y / 72) * 100}%`;
 }
@@ -149,7 +147,6 @@ export default function ReviewsAndAiCtaSection() {
           "linear-gradient(180deg, #FCFCFA 0%, #FFFDF8 56%, #EAF2F2 100%)",
       }}
     >
-      {/* Overhead twine + lanterns pinned directly to the curve */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[56px] sm:h-[68px]">
         <svg
           aria-hidden="true"
@@ -192,7 +189,6 @@ export default function ReviewsAndAiCtaSection() {
         />
       </div>
 
-      {/* Warm soft morning sun glow behind heading */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/2 left-1/2 h-[380px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 blur-3xl"
@@ -220,7 +216,6 @@ export default function ReviewsAndAiCtaSection() {
               : "Ask about taste, delivery charges, or harvest dates — our assistant answers straight from today’s live open batches."}
           </p>
 
-          {/* Real interactive ask bar */}
           <form
             onSubmit={handleSubmit}
             className="mx-auto mt-8 flex max-w-xl items-center gap-2 rounded-full border-2 border-[#E3B877]/80 bg-white p-1.5 pl-5 shadow-[0_14px_34px_-20px_rgba(150,90,30,0.4)] transition-colors focus-within:border-[var(--kh-teal)]"
@@ -249,7 +244,6 @@ export default function ReviewsAndAiCtaSection() {
             </button>
           </form>
 
-          {/* Quick-tap prompt suggestions */}
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
             {PROMPTS.map((prompt) => {
               const text = bn ? prompt.bn : prompt.en;
@@ -265,7 +259,6 @@ export default function ReviewsAndAiCtaSection() {
             })}
           </div>
 
-          {/* Quiet live grounding + verified co-op note */}
           <p className="mt-7 text-xs text-[var(--kh-subtle)] tabular-nums">
             {stats.lotCount > 0
               ? bn
@@ -278,20 +271,18 @@ export default function ReviewsAndAiCtaSection() {
         </div>
       </div>
 
-      {/* Soft pastel Bengal village horizon blending into Footer (#E7F0F0) */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 96"
         preserveAspectRatio="none"
         className="pointer-events-none absolute inset-x-0 bottom-0 block h-[60px] w-full sm:h-[82px]"
       >
-        {/* Distant soft mist hills */}
         <path
           d="M 0 68 Q 280 28 560 62 T 1120 54 T 1440 46 L 1440 96 L 0 96 Z"
           fill="#CFE2E2"
           opacity="0.7"
         />
-        {/* Cozy soft-teal village cottages & mango trees */}
+
         <g>
           <ellipse cx="148" cy="60" rx="34" ry="22" fill="#9EC1C1" />
           <ellipse cx="182" cy="66" rx="22" ry="15" fill="#B2D1D1" />
@@ -346,7 +337,6 @@ export default function ReviewsAndAiCtaSection() {
             opacity="0.9"
           />
         </g>
-        {/* Seamless edge into Footer */}
         <path d="M 0 86 Q 720 76 1440 86 L 1440 96 L 0 96 Z" fill="#E7F0F0" />
       </svg>
     </section>
