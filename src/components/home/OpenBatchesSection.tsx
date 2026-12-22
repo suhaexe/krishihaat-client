@@ -8,6 +8,7 @@ import { apiFetch } from '@/lib/api';
 import { useLanguage } from '@/context/LanguageContext';
 import type { Batch } from '@/types';
 
+// Match this single line to the exact outer container class in Navbar.tsx / HeroSection.tsx
 const PAGE_CONTAINER = 'mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-10';
 
 type ViewMode = 'baskets' | 'khata';
@@ -69,6 +70,7 @@ function lotCode(index: number, bn: boolean): string {
   return `#${num.replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)])}`;
 }
 
+/** Cute hand-drawn Bengali produce icons */
 function BengalCropIcon({
   category,
   className = 'h-4 w-4',
@@ -127,6 +129,7 @@ function BengalCropIcon({
   }
 }
 
+/** Swaying paper lantern (ফানুস) with warm candle halo */
 function PaperLantern({
   cordHeight,
   tone,
@@ -301,7 +304,7 @@ function RoundDaliTray({
         className="absolute inset-x-3 -bottom-2 h-5 rounded-[50%] bg-[#7A4A18]/22 blur-md transition-transform duration-300 group-hover:scale-105"
       />
 
-      <div className="relative aspect-square w-full rounded-full p-[11.5%] shadow-[inset_0_3px_10px_rgba(92,50,12,0.28)]">
+      <div className="relative h-[192px] w-[192px] rounded-full p-[22px] shadow-[inset_0_3px_10px_rgba(92,50,12,0.28)]">
         <svg
           aria-hidden="true"
           viewBox="0 0 240 240"
@@ -353,10 +356,12 @@ function RoundDaliTray({
           />
         </div>
 
+        {/* High-contrast lot seal */}
         <span className="absolute top-1.5 left-1.5 z-20 rounded-full border border-[#FFFDF8]/85 bg-[var(--kh-teal-dark)] px-2.5 py-0.5 text-[10px] font-bold text-[#FFFDF8] shadow-sm tabular-nums">
           {lotCode(index, bn)}
         </span>
 
+        {/* Tied Kraft Price Tag swinging on hover */}
         <div className="pointer-events-none absolute -right-1 bottom-1.5 z-20 origin-top-left rotate-[-6deg] transition-transform duration-300 ease-out group-hover:rotate-[4deg]">
           <div className="flex items-center gap-0.5">
             <span className="h-2.5 w-2.5 rounded-full border border-[#7A4B1E] bg-[#FDE68A] shadow-sm" />
@@ -375,6 +380,7 @@ function RoundDaliTray({
   );
 }
 
+/* ---------- Hanging rope layout ---------- */
 const ROPE_COLOR = '#8D6843';
 const ROPE_TOP = 6;
 const ROPE_SAG = 44;
@@ -382,10 +388,13 @@ const ROPE_H = 64;
 const TILTS = [-1.3, 0.9, -0.7];
 const FLAG_CLIP = 'polygon(0 0, 100% 0, 50% 100%)';
 
+/** Height of the rope (px) at horizontal position t (0 to 1) along a row */
 function ropeY(t: number): number {
   return ROPE_TOP + 4 * ROPE_SAG * t * (1 - t);
 }
 
+// Card centres sit on the rope; the middle card hangs lowest.
+// Margins are literal so Tailwind can see them: ropeY(1/6)=30, ropeY(1/4)=39, ropeY(1/2)=50.
 const ROW_LAYOUT: Record<number, { grid: string; margins: string[]; centers: number[] }> = {
   3: {
     grid: 'lg:grid-cols-3',
@@ -457,6 +466,7 @@ function RopeLine({ centers }: { centers: number[] }) {
   );
 }
 
+/** Below lg each card hangs from its own short garland */
 function ScallopRope() {
   return (
     <div aria-hidden="true" className="relative h-[21px] w-full lg:hidden">
@@ -487,6 +497,7 @@ function ScallopRope() {
   );
 }
 
+/** Two strings tie the tray's rim to the rope, like a hung plate */
 function HangStrings() {
   return (
     <div aria-hidden="true" className="pointer-events-none relative mx-auto h-[25px] w-[192px]">
@@ -500,6 +511,7 @@ function HangStrings() {
   );
 }
 
+/** Vertical Dali stall card that hangs from the rope */
 function DaliPromenadeCard({
   batch,
   index,
@@ -537,15 +549,18 @@ function DaliPromenadeCard({
         href={`/batches/${batch._id}`}
         className="group relative flex flex-col items-center focus-visible:outline-none"
       >
+        {/* Warm golden lantern glow on hover */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-4 left-12 h-44 w-44 rounded-full bg-[#FDE68A]/45 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-95"
         />
 
+        {/* Overlapping round Dali tray */}
         <div className="relative z-20 -mb-9">
           <RoundDaliTray batch={batch} index={index} bn={bn} />
         </div>
 
+        {/* Clean unified linen market card */}
         <div className="relative z-10 flex w-full flex-1 flex-col rounded-[26px] border border-[#E5D3B3] bg-[#FFFDF8]/95 px-5 pt-12 pb-4 shadow-[0_14px_30px_-20px_rgba(92,56,18,0.26)] transition-all duration-300 group-hover:border-[#D9822B]/70 group-hover:shadow-[0_22px_40px_-18px_rgba(180,95,28,0.28)]">
           <div className="flex items-center justify-between gap-2 text-[11px]">
             <span className="inline-flex min-w-0 items-center gap-1.5 font-semibold text-[var(--kh-teal-dark)]">
@@ -592,6 +607,7 @@ function DaliPromenadeCard({
   );
 }
 
+/** Rows of three cards hanging from a sagging rope; reusable on /batches */
 export function BatchRopeGrid({ batches, bn }: { batches: Batch[]; bn: boolean }) {
   const rows: Batch[][] = [];
   for (let i = 0; i < batches.length; i += 3) rows.push(batches.slice(i, i + 3));
@@ -638,6 +654,7 @@ function CourtyardSkeleton() {
   );
 }
 
+/** Soft river edge that eases the page from the section above into the courtyard */
 function RiverDivider() {
   const reduce = useReducedMotion();
   const wave = 'C120 54 240 54 360 40 S600 26 720 40 S960 54 1080 40 S1320 26 1440 40';
@@ -747,7 +764,7 @@ export default function OpenBatchesSection() {
   return (
     <section
       id="open-batches"
-      className="relative overflow-hidden pt-16 pb-14 md:pt-20 md:pb-16"
+      className="relative overflow-hidden pt-20 pb-24 md:pt-28 md:pb-32"
       style={{
         background:
           'linear-gradient(180deg, var(--kh-bg) 0%, #FDF7EA 14%, #FAF1DC 55%, #FDF8EC 86%, var(--kh-bg) 100%)',
@@ -757,6 +774,7 @@ export default function OpenBatchesSection() {
       <RiverDivider />
 
       <div className={`${PAGE_CONTAINER} relative`}>
+        {/* Courtyard Header */}
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="inline-flex items-center gap-2 text-xs font-semibold text-[#8A4F17]">
