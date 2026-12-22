@@ -16,6 +16,7 @@ A role-based farm-to-home harvest pre-order platform for Bangladesh, connecting 
 The platform supports three roles (`user`, `operator`, and `admin`). After seeding the server database, you can sign in with:
 
 | Role | Name | Email | Password | Organization / District |
+| --- | --- | --- | --- | --- |
 | Admin | KrishiHaat Admin | `admin@krishihaat.com` | `Admin1234` | Dhaka |
 | Operator | Rahim Uddin | `rahim@farm.com` | `Farm1234` | Barind Mango Growers, Rajshahi |
 | Operator | Karim Mia | `karim@farm.com` | `Farm1234` | North Bengal Agro Co-op, Dinajpur |
@@ -40,6 +41,7 @@ The platform supports three roles (`user`, `operator`, and `admin`). After seedi
 
 ### Client (`krishihaat-client`)
 
+```text
 src/
 ├── app/
 │   ├── (public)/
@@ -80,6 +82,7 @@ src/
 
 ### Server (`krishihaat-server`)
 
+```text
 src/
 ├── config/
 ├── middlewares/
@@ -106,31 +109,25 @@ src/
 ### 1. Server (`krishihaat-server`)
 
 ```bash
-git clone (https://github.com/suhaexe/krishihaat-server.git)
+git clone https://github.com/suhaexe/krishihaat-server.git
 cd krishihaat-server
 npm install
-```
-
-Create a `.env` file in `krishihaat-server/` with your own values:
-
-- `MONGO_URI` — MongoDB connection string
-- `GEMINI_API_KEY` — Google Gemini API key
-- `GEMINI_MODEL` — `gemini-3.5-flash-lite`
-- SSLCommerz sandbox store credentials & callback URLs
-- Allowed CORS origins and JWT / auth secret values used by your server config
-
-Start the server:
-
-```bash
 npm run dev
 ```
 
 ### 2. Client (`krishihaat-client`)
 
 ```bash
-git clone (https://github.com/suhaexe/krishihaat-client.git)
+git clone https://github.com/suhaexe/krishihaat-client.git
 cd krishihaat-client
 npm install
+```
+
+Create a `.env.local` file in `krishihaat-client/`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:5000
+NEXT_PUBLIC_IMGBB_API_KEY=your_imgbb_api_key
 ```
 
 Start the dev server:
